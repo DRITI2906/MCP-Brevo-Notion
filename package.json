@@ -1,0 +1,18 @@
+{
+  "name": "brevonotion-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server Integration for Brevo & Notion with Frontend",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:servers\" \"npm run dev:frontend\"",
+    "dev:servers": "cd mcp-servers && python run_servers.py",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "install:all": "npm install --workspaces && cd mcp-servers && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
